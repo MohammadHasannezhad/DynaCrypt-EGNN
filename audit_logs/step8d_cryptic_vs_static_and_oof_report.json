@@ -1,0 +1,614 @@
+{
+  "cohort_stats": {
+    "n_test_pdbs": 222,
+    "n_pdbs_with_static_only": 119,
+    "n_pdbs_with_both_cryptic_and_static": 119,
+    "n_cryptic_res": 4000,
+    "n_static_only_res": 2064,
+    "n_background_res": 67979
+  },
+  "oof_model_selection_885_pdbs": {
+    "phys_static_3s": {
+      "label": "Phys Static (0 PLM, 3s/12m)",
+      "n_params": 26865,
+      "thresh": 0.15,
+      "auroc": 85.363,
+      "auprc": 29.869,
+      "prot_ap": 36.217,
+      "mcc": 0.336,
+      "f1": 0.3647,
+      "brier": 0.04326,
+      "ece": 0.00165
+    },
+    "phys_dyn_3s": {
+      "label": "Phys + GNM/ANM (0 PLM, 3s/12m)",
+      "n_params": 27617,
+      "thresh": 0.17,
+      "auroc": 85.273,
+      "auprc": 29.866,
+      "prot_ap": 36.081,
+      "mcc": 0.3334,
+      "f1": 0.3669,
+      "brier": 0.04333,
+      "ece": 0.00257
+    },
+    "plm650_only_3s": {
+      "label": "PLM-Only MLP (650M, 3s/12m)",
+      "n_params": 86849,
+      "thresh": 0.16,
+      "auroc": 85.328,
+      "auprc": 32.637,
+      "prot_ap": 38.97,
+      "mcc": 0.3532,
+      "f1": 0.3884,
+      "brier": 0.04257,
+      "ece": 0.00394
+    },
+    "dual_nodym": {
+      "label": "(0,0) Dual No-Dyn, No-Aux (3s/12m)",
+      "n_params": 74974,
+      "thresh": 0.23,
+      "auroc": 88.222,
+      "auprc": 38.796,
+      "prot_ap": 44.203,
+      "mcc": 0.4034,
+      "f1": 0.435,
+      "brier": 0.04016,
+      "ece": 0.00489
+    },
+    "dual_nodym_aux": {
+      "label": "(0,1) Dual No-Dyn + Aux (3s/12m)",
+      "n_params": 76175,
+      "thresh": 0.21,
+      "auroc": 88.283,
+      "auprc": 38.895,
+      "prot_ap": 44.295,
+      "mcc": 0.4049,
+      "f1": 0.4348,
+      "brier": 0.04005,
+      "ece": 0.00411
+    },
+    "dual_full_noaux": {
+      "label": "(1,0) Dual Full-Dyn, No-Aux (3s/12m)",
+      "n_params": 75438,
+      "thresh": 0.22,
+      "auroc": 88.322,
+      "auprc": 38.574,
+      "prot_ap": 44.044,
+      "mcc": 0.4018,
+      "f1": 0.4328,
+      "brier": 0.04021,
+      "ece": 0.0046
+    },
+    "dual_full_aux": {
+      "label": "(1,1) DynaCrypt-EGNN Dual (3s/12m)",
+      "n_params": 76639,
+      "thresh": 0.23,
+      "auroc": 88.388,
+      "auprc": 38.549,
+      "prot_ap": 44.165,
+      "mcc": 0.4034,
+      "f1": 0.4353,
+      "brier": 0.04018,
+      "ece": 0.00478
+    }
+  },
+  "cryptic_vs_static_test": {
+    "phys_static_3s": {
+      "label": "Phys Static (0 PLM, 3s/12m)",
+      "thresh": 0.15,
+      "auroc_cs_pool": 67.197,
+      "auprc_cs_pool": 78.324,
+      "auroc_cs_both_pool": 65.104,
+      "auroc_cs_within_prot_mean": 60.528,
+      "mean_p_cryptic": 0.2078,
+      "mean_p_static": 0.1242,
+      "mean_p_bg": 0.0462,
+      "prob_ratio_crypt_over_stat": 1.673,
+      "tpr_cryptic_pct": 54.12,
+      "fpr_static_pct": 30.86,
+      "fpr_bg_pct": 7.56
+    },
+    "phys_dyn_3s": {
+      "label": "Phys + GNM/ANM (0 PLM, 3s/12m)",
+      "thresh": 0.17,
+      "auroc_cs_pool": 67.855,
+      "auprc_cs_pool": 78.864,
+      "auroc_cs_both_pool": 66.154,
+      "auroc_cs_within_prot_mean": 60.553,
+      "mean_p_cryptic": 0.214,
+      "mean_p_static": 0.125,
+      "mean_p_bg": 0.0461,
+      "prob_ratio_crypt_over_stat": 1.712,
+      "tpr_cryptic_pct": 50.35,
+      "fpr_static_pct": 27.23,
+      "fpr_bg_pct": 6.25
+    },
+    "plm650_only_3s": {
+      "label": "PLM-Only MLP (650M, 3s/12m)",
+      "thresh": 0.16,
+      "auroc_cs_pool": 68.091,
+      "auprc_cs_pool": 78.264,
+      "auroc_cs_both_pool": 67.004,
+      "auroc_cs_within_prot_mean": 62.112,
+      "mean_p_cryptic": 0.2008,
+      "mean_p_static": 0.1153,
+      "mean_p_bg": 0.0418,
+      "prob_ratio_crypt_over_stat": 1.742,
+      "tpr_cryptic_pct": 48.83,
+      "fpr_static_pct": 23.79,
+      "fpr_bg_pct": 4.91
+    },
+    "dual_nodym": {
+      "label": "(0,0) Dual No-Dyn, No-Aux (3s/12m)",
+      "thresh": 0.23,
+      "auroc_cs_pool": 71.096,
+      "auprc_cs_pool": 81.228,
+      "auroc_cs_both_pool": 68.946,
+      "auroc_cs_within_prot_mean": 64.761,
+      "mean_p_cryptic": 0.2901,
+      "mean_p_static": 0.149,
+      "mean_p_bg": 0.0439,
+      "prob_ratio_crypt_over_stat": 1.948,
+      "tpr_cryptic_pct": 53.87,
+      "fpr_static_pct": 24.95,
+      "fpr_bg_pct": 4.37
+    },
+    "dual_nodym_aux": {
+      "label": "(0,1) Dual No-Dyn + Aux (3s/12m)",
+      "thresh": 0.21,
+      "auroc_cs_pool": 70.588,
+      "auprc_cs_pool": 80.956,
+      "auroc_cs_both_pool": 68.42,
+      "auroc_cs_within_prot_mean": 64.543,
+      "mean_p_cryptic": 0.2858,
+      "mean_p_static": 0.1495,
+      "mean_p_bg": 0.0431,
+      "prob_ratio_crypt_over_stat": 1.912,
+      "tpr_cryptic_pct": 56.4,
+      "fpr_static_pct": 27.52,
+      "fpr_bg_pct": 4.81
+    },
+    "dual_full_noaux": {
+      "label": "(1,0) Dual Full-Dyn, No-Aux (3s/12m)",
+      "thresh": 0.22,
+      "auroc_cs_pool": 71.184,
+      "auprc_cs_pool": 81.212,
+      "auroc_cs_both_pool": 69.252,
+      "auroc_cs_within_prot_mean": 64.723,
+      "mean_p_cryptic": 0.2883,
+      "mean_p_static": 0.1473,
+      "mean_p_bg": 0.0428,
+      "prob_ratio_crypt_over_stat": 1.957,
+      "tpr_cryptic_pct": 54.55,
+      "fpr_static_pct": 25.92,
+      "fpr_bg_pct": 4.43
+    },
+    "dual_full_aux": {
+      "label": "(1,1) DynaCrypt-EGNN Dual (3s/12m)",
+      "thresh": 0.23,
+      "auroc_cs_pool": 70.99,
+      "auprc_cs_pool": 81.079,
+      "auroc_cs_both_pool": 68.991,
+      "auroc_cs_within_prot_mean": 64.417,
+      "mean_p_cryptic": 0.2902,
+      "mean_p_static": 0.1492,
+      "mean_p_bg": 0.0427,
+      "prob_ratio_crypt_over_stat": 1.944,
+      "tpr_cryptic_pct": 53.52,
+      "fpr_static_pct": 24.85,
+      "fpr_bg_pct": 4.11
+    }
+  },
+  "cryptic_vs_static_95ci": {
+    "phys_static_3s": {
+      "auroc_cs": {
+        "point": 67.2,
+        "ci95_lo": 62.73,
+        "ci95_hi": 71.16
+      },
+      "auprc_cs": {
+        "point": 78.32,
+        "ci95_lo": 73.42,
+        "ci95_hi": 82.96
+      },
+      "within_prot_auc": {
+        "point": 60.53,
+        "ci95_lo": 56.24,
+        "ci95_hi": 64.81
+      },
+      "fpr_stat": {
+        "point": 30.86,
+        "ci95_lo": 25.07,
+        "ci95_hi": 37.96
+      },
+      "prob_ratio": {
+        "point": 1.67,
+        "ci95_lo": 1.43,
+        "ci95_hi": 1.96
+      }
+    },
+    "phys_dyn_3s": {
+      "auroc_cs": {
+        "point": 67.86,
+        "ci95_lo": 63.45,
+        "ci95_hi": 71.74
+      },
+      "auprc_cs": {
+        "point": 78.86,
+        "ci95_lo": 74.0,
+        "ci95_hi": 83.36
+      },
+      "within_prot_auc": {
+        "point": 60.55,
+        "ci95_lo": 55.93,
+        "ci95_hi": 65.04
+      },
+      "fpr_stat": {
+        "point": 27.23,
+        "ci95_lo": 21.53,
+        "ci95_hi": 33.91
+      },
+      "prob_ratio": {
+        "point": 1.71,
+        "ci95_lo": 1.46,
+        "ci95_hi": 2.01
+      }
+    },
+    "plm650_only_3s": {
+      "auroc_cs": {
+        "point": 68.09,
+        "ci95_lo": 63.55,
+        "ci95_hi": 72.28
+      },
+      "auprc_cs": {
+        "point": 78.26,
+        "ci95_lo": 73.04,
+        "ci95_hi": 83.45
+      },
+      "within_prot_auc": {
+        "point": 62.11,
+        "ci95_lo": 57.99,
+        "ci95_hi": 66.11
+      },
+      "fpr_stat": {
+        "point": 23.79,
+        "ci95_lo": 17.53,
+        "ci95_hi": 30.46
+      },
+      "prob_ratio": {
+        "point": 1.74,
+        "ci95_lo": 1.46,
+        "ci95_hi": 2.08
+      }
+    },
+    "dual_nodym": {
+      "auroc_cs": {
+        "point": 71.1,
+        "ci95_lo": 66.57,
+        "ci95_hi": 74.99
+      },
+      "auprc_cs": {
+        "point": 81.23,
+        "ci95_lo": 76.55,
+        "ci95_hi": 85.58
+      },
+      "within_prot_auc": {
+        "point": 64.76,
+        "ci95_lo": 60.37,
+        "ci95_hi": 69.05
+      },
+      "fpr_stat": {
+        "point": 24.95,
+        "ci95_lo": 18.76,
+        "ci95_hi": 31.95
+      },
+      "prob_ratio": {
+        "point": 1.95,
+        "ci95_lo": 1.63,
+        "ci95_hi": 2.35
+      }
+    },
+    "dual_nodym_aux": {
+      "auroc_cs": {
+        "point": 70.59,
+        "ci95_lo": 66.16,
+        "ci95_hi": 74.51
+      },
+      "auprc_cs": {
+        "point": 80.96,
+        "ci95_lo": 76.22,
+        "ci95_hi": 85.3
+      },
+      "within_prot_auc": {
+        "point": 64.54,
+        "ci95_lo": 60.24,
+        "ci95_hi": 68.86
+      },
+      "fpr_stat": {
+        "point": 27.52,
+        "ci95_lo": 21.02,
+        "ci95_hi": 34.77
+      },
+      "prob_ratio": {
+        "point": 1.91,
+        "ci95_lo": 1.6,
+        "ci95_hi": 2.29
+      }
+    },
+    "dual_full_noaux": {
+      "auroc_cs": {
+        "point": 71.18,
+        "ci95_lo": 66.76,
+        "ci95_hi": 75.05
+      },
+      "auprc_cs": {
+        "point": 81.21,
+        "ci95_lo": 76.58,
+        "ci95_hi": 85.42
+      },
+      "within_prot_auc": {
+        "point": 64.72,
+        "ci95_lo": 60.25,
+        "ci95_hi": 69.12
+      },
+      "fpr_stat": {
+        "point": 25.92,
+        "ci95_lo": 19.92,
+        "ci95_hi": 33.1
+      },
+      "prob_ratio": {
+        "point": 1.96,
+        "ci95_lo": 1.63,
+        "ci95_hi": 2.36
+      }
+    },
+    "dual_full_aux": {
+      "auroc_cs": {
+        "point": 70.99,
+        "ci95_lo": 66.59,
+        "ci95_hi": 74.9
+      },
+      "auprc_cs": {
+        "point": 81.08,
+        "ci95_lo": 76.38,
+        "ci95_hi": 85.42
+      },
+      "within_prot_auc": {
+        "point": 64.42,
+        "ci95_lo": 60.02,
+        "ci95_hi": 68.73
+      },
+      "fpr_stat": {
+        "point": 24.85,
+        "ci95_lo": 19.02,
+        "ci95_hi": 31.78
+      },
+      "prob_ratio": {
+        "point": 1.94,
+        "ci95_lo": 1.62,
+        "ci95_hi": 2.34
+      }
+    }
+  },
+  "cryptic_vs_static_paired_holm": {
+    "dual_full_aux_vs_plm650_only_3s": {
+      "description": "(1,1) Dual vs PLM-Only (12m)",
+      "auroc_cs": {
+        "delta_point": 2.9,
+        "ci95_lo": 0.89,
+        "ci95_hi": 4.79,
+        "p_boot_2sided": 0.005,
+        "p_holm": 0.035
+      },
+      "within_prot_auc": {
+        "delta_point": 2.3,
+        "ci95_lo": -0.03,
+        "ci95_hi": 4.91,
+        "p_boot_2sided": 0.053,
+        "p_holm": 0.371
+      },
+      "fpr_stat": {
+        "delta_point": 1.06,
+        "ci95_lo": -1.66,
+        "ci95_hi": 4.14,
+        "p_boot_2sided": 0.451,
+        "p_holm": 0.902
+      },
+      "prob_ratio": {
+        "delta_point": 0.2,
+        "ci95_lo": 0.04,
+        "ci95_hi": 0.38,
+        "p_boot_2sided": 0.017,
+        "p_holm": 0.102
+      }
+    },
+    "dual_full_noaux_vs_dual_nodym": {
+      "description": "Pure Dyn (No-Aux): (1,0)-(0,0)",
+      "auroc_cs": {
+        "delta_point": 0.09,
+        "ci95_lo": -0.59,
+        "ci95_hi": 0.71,
+        "p_boot_2sided": 0.827,
+        "p_holm": 1.0
+      },
+      "within_prot_auc": {
+        "delta_point": -0.04,
+        "ci95_lo": -0.9,
+        "ci95_hi": 0.8,
+        "p_boot_2sided": 0.934,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": 0.97,
+        "ci95_lo": -0.5,
+        "ci95_hi": 2.55,
+        "p_boot_2sided": 0.218,
+        "p_holm": 0.654
+      },
+      "prob_ratio": {
+        "delta_point": 0.01,
+        "ci95_lo": -0.04,
+        "ci95_hi": 0.06,
+        "p_boot_2sided": 0.718,
+        "p_holm": 1.0
+      }
+    },
+    "dual_full_aux_vs_dual_nodym_aux": {
+      "description": "Pure Dyn (+Aux): (1,1)-(0,1)",
+      "auroc_cs": {
+        "delta_point": 0.4,
+        "ci95_lo": -0.2,
+        "ci95_hi": 0.99,
+        "p_boot_2sided": 0.191,
+        "p_holm": 0.764
+      },
+      "within_prot_auc": {
+        "delta_point": -0.13,
+        "ci95_lo": -1.0,
+        "ci95_hi": 0.71,
+        "p_boot_2sided": 0.782,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": -2.67,
+        "ci95_lo": -4.08,
+        "ci95_hi": -1.4,
+        "p_boot_2sided": 0.0,
+        "p_holm": 0.0
+      },
+      "prob_ratio": {
+        "delta_point": 0.03,
+        "ci95_lo": -0.01,
+        "ci95_hi": 0.08,
+        "p_boot_2sided": 0.153,
+        "p_holm": 0.765
+      }
+    },
+    "dual_nodym_aux_vs_dual_nodym": {
+      "description": "Pure Aux (No-Dyn): (0,1)-(0,0)",
+      "auroc_cs": {
+        "delta_point": -0.51,
+        "ci95_lo": -1.0,
+        "ci95_hi": -0.1,
+        "p_boot_2sided": 0.011,
+        "p_holm": 0.066
+      },
+      "within_prot_auc": {
+        "delta_point": -0.22,
+        "ci95_lo": -0.66,
+        "ci95_hi": 0.21,
+        "p_boot_2sided": 0.321,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": 2.57,
+        "ci95_lo": 1.64,
+        "ci95_hi": 3.51,
+        "p_boot_2sided": 0.0,
+        "p_holm": 0.0
+      },
+      "prob_ratio": {
+        "delta_point": -0.04,
+        "ci95_lo": -0.07,
+        "ci95_hi": -0.01,
+        "p_boot_2sided": 0.013,
+        "p_holm": 0.091
+      }
+    },
+    "dual_full_aux_vs_dual_full_noaux": {
+      "description": "Pure Aux (+Dyn): (1,1)-(1,0)",
+      "auroc_cs": {
+        "delta_point": -0.19,
+        "ci95_lo": -0.52,
+        "ci95_hi": 0.15,
+        "p_boot_2sided": 0.259,
+        "p_holm": 0.777
+      },
+      "within_prot_auc": {
+        "delta_point": -0.31,
+        "ci95_lo": -0.77,
+        "ci95_hi": 0.15,
+        "p_boot_2sided": 0.192,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": -1.07,
+        "ci95_lo": -1.85,
+        "ci95_hi": -0.42,
+        "p_boot_2sided": 0.001,
+        "p_holm": 0.004
+      },
+      "prob_ratio": {
+        "delta_point": -0.01,
+        "ci95_lo": -0.04,
+        "ci95_hi": 0.01,
+        "p_boot_2sided": 0.309,
+        "p_holm": 0.927
+      }
+    },
+    "dual_full_aux_vs_dual_nodym": {
+      "description": "Combined: (1,1)-(0,0)",
+      "auroc_cs": {
+        "delta_point": -0.11,
+        "ci95_lo": -0.84,
+        "ci95_hi": 0.59,
+        "p_boot_2sided": 0.788,
+        "p_holm": 1.0
+      },
+      "within_prot_auc": {
+        "delta_point": -0.34,
+        "ci95_lo": -1.26,
+        "ci95_hi": 0.58,
+        "p_boot_2sided": 0.461,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": -0.1,
+        "ci95_lo": -1.58,
+        "ci95_hi": 1.37,
+        "p_boot_2sided": 0.928,
+        "p_holm": 0.928
+      },
+      "prob_ratio": {
+        "delta_point": -0.0,
+        "ci95_lo": -0.06,
+        "ci95_hi": 0.05,
+        "p_boot_2sided": 0.908,
+        "p_holm": 1.0
+      }
+    },
+    "phys_dyn_3s_vs_phys_static_3s": {
+      "description": "0-PLM Dyn: Phys+Dyn vs Stat.",
+      "auroc_cs": {
+        "delta_point": 0.66,
+        "ci95_lo": -0.24,
+        "ci95_hi": 1.53,
+        "p_boot_2sided": 0.151,
+        "p_holm": 0.755
+      },
+      "within_prot_auc": {
+        "delta_point": 0.02,
+        "ci95_lo": -1.22,
+        "ci95_hi": 1.19,
+        "p_boot_2sided": 0.951,
+        "p_holm": 1.0
+      },
+      "fpr_stat": {
+        "delta_point": -3.63,
+        "ci95_lo": -5.09,
+        "ci95_hi": -2.21,
+        "p_boot_2sided": 0.0,
+        "p_holm": 0.0
+      },
+      "prob_ratio": {
+        "delta_point": 0.04,
+        "ci95_lo": -0.02,
+        "ci95_hi": 0.09,
+        "p_boot_2sided": 0.167,
+        "p_holm": 0.765
+      }
+    }
+  },
+  "runtime_sec": 27.35
+}

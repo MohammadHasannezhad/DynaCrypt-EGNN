@@ -1,6 +1,6 @@
 # DynaCrypt-EGNN Dual
 
-**Analytical Elastic Dynamics and Regularized Dual-Stream E(3)-Invariant Graph Networks for MD-Free Cryptic Pocket Prediction**
+**Regularized Dual-Stream E(3)-Invariant Geometric Graph Networks with Analytical Elastic Dynamics for MD-Free Cryptic Pocket Prioritization**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
@@ -27,7 +27,7 @@ All seven controlled models are evaluated identically as **3-seed × 4-fold (12-
 * **Symmetric 12-Model Gain vs. PLM-Only:** `+3.05%` AUROC, `+7.96%` AUPRC, `+0.0575` MCC, `-0.00307` Brier ($p_{\mathrm{Holm}} < 0.001$ over 2,000 paired protein-level bootstrap replicates), and `+5.91%` Top-1 $\mathrm{DCA} \le 4\text{ \AA}$ (nominal $p = 0.020$, $p_{\mathrm{Holm}} = 0.120$).
 * **Standalone 0-PLM Elastic Dynamics Gain (12m vs. 12m):** `+1.10%` AUPRC ($p_{\mathrm{Holm}} = 0.048$), `+0.0096` F1 ($p_{\mathrm{Holm}} = 0.042$), and `+3.64%` Top-1 $\mathrm{DCA} \le 4\text{ \AA}$.
 * **Multi-Chain Complexes ($n = 38$, 12m vs. 12m):** Single-chain `ESM-2` drops to `81.84%` AUROC (`[74.79, 87.68]`), whereas `Phys+GNM/ANM` reaches `88.88%` (`+7.04%`, $p_{\mathrm{Holm}} = 0.032$) and `DynaCrypt-EGNN Dual` reaches `87.56%` (`+5.72%`, $p_{\mathrm{Holm}} < 0.001$; `+5.50%` AUPRC, $p_{\mathrm{Holm}} = 0.045$).
-* **Objective-Dependent Selection:** Use `(1,0) Dual Full-Dyn, No-Aux` to maximize Top-1/Top-3 $\mathrm{DCA} \le 4\text{ \AA}$ (`50.45% / 53.18%`), or `(1,1) DynaCrypt-EGNN Dual` to maximize probability calibration, fivefold lower inter-seed AUPRC SD (`0.06%`), MCC (`0.4227`), F1 (`0.4533`), and strict ligand-centroid $\mathrm{DCC} \le 4\text{ \AA}$ (`24.55%` / `26.78%` single-chain).
+* **Cryptic vs. Static-Only Pocket Specificity (CB-full, 4,000 cryptic vs. 2,064 static-only residues; 119 dual-pocket PDBs):** `DynaCrypt-EGNN Dual` achieves `70.99%` pooled Cryptic-vs.-Static AUROC (`+2.90%` vs. `PLM-Only`, $p_{\mathrm{Holm}} = 0.035$) and `64.42%` mean within-protein AUROC (`1.94x` mean probability ratio: `0.290` cryptic vs. `0.149` static vs. `0.043` background).
 * **Zero-Shot AlphaFold2 Coordinate-Source Transfer ($n = 177$, no retraining):** `89.62%` AUROC, `46.55%` AUPRC, `0.4610` MCC, `57.63%` Top-1 $\mathrm{DCA} \le 4\text{ \AA}$ (median `3.23 Å`), residue-probability Pearson $r = 0.9734$ (recommended threshold: $\mathrm{pLDDT} \ge 70$).
 * **Measured CPU-Only Latency (8-thread AMD Ryzen 7, zero GPU):** GNM+ANM eigendecomposition `178.1 ms`, 1-checkpoint forward `10.5 ms` (`126.7 ms` for 12-model ensemble), weighted mean-shift 3D clustering `2.2 ms` — **307.0 ms/protein** non-PLM overhead (excluding one-time frozen `ESM-2 650M` encoding: ~6 s/chain on CPU, <50 ms on GPU).
 
@@ -117,7 +117,7 @@ Download the official `CryptoBench` archive (`dataset.json`, `folds.json`, `nonc
 ```bibtex
 @article{hasannezhad2026dynacrypt,
   author  = {Hasannezhad Soufyani, Mohammad},
-  title   = {{DynaCrypt-EGNN}: Analytical Elastic Dynamics and Regularized Dual-Stream {E(3)}-Invariant Graph Networks for {MD}-Free Cryptic Pocket Prediction},
+  title   = {{DynaCrypt-EGNN}: Regularized Dual-Stream {E(3)}-Invariant Geometric Graph Networks with Analytical Elastic Dynamics for {MD}-Free Cryptic Pocket Prioritization},
   journal = {Journal of Chemical Information and Modeling},
   year    = {2026},
   note    = {Submitted}
